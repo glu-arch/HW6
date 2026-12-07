@@ -19,8 +19,11 @@ public:
     RedBlackTree();
     RedBlackTree(int value);
     RedBlackTree(const RedBlackTree& other);
+    RedBlackTree& operator=(const RedBlackTree& other);
+    ~RedBlackTree();
 
     void Insert(int value);
+    void Remove(int data);
     bool Contains(int value) const;
     int GetMin() const;
     int GetMax() const;
@@ -37,7 +40,9 @@ private:
     void RotateLeft(RBTNode* node);
     void RotateRight(RBTNode* node);
     void FixInsert(RBTNode* node);
+    void FixRemove(RBTNode* node, RBTNode* parent);
     RBTNode* CopyTree(RBTNode* node, RBTNode* parent);
+    static void DeleteTree(RBTNode* node);
 
     std::string ToInfixString(RBTNode* node) const;
     std::string ToPrefixString(RBTNode* node) const;
